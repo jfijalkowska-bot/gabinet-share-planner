@@ -66,7 +66,7 @@ const EmbedInstructions = () => {
           skontaktuj się z nami lub osobą zajmującą się Twoją stroną internetową.
         </p>
         <div className="flex flex-wrap gap-2">
-          <span className="px-3 py-1 bg-white rounded-full text-sm border">📧 support@terapisto.pl</span>
+          <span className="px-3 py-1 bg-white rounded-full text-sm border">📧 kontakt@gabinet-psychologa.com.pl</span>
           <span className="px-3 py-1 bg-white rounded-full text-sm border">📞 +48 123 456 789</span>
           <span className="px-3 py-1 bg-white rounded-full text-sm border">💬 Chat na żywo</span>
         </div>

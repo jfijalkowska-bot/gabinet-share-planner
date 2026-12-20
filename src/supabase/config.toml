@@ -1,4 +1,4 @@
-project_id = "ubzqdcqojbqrucmvmkug"
+project_id = "wqsdjorclvsvwkjoihfk"
 
 [functions.transcribe-audio]
 verify_jwt = false
@@ -29,6 +29,3 @@ verify_jwt = true
 
 [functions.stripe-connect-status]
 verify_jwt = true
-
-[functions.chat]
-verify_jwt = false

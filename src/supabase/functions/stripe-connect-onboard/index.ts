@@ -79,7 +79,7 @@ serve(async (req) => {
     }
 
     // Utwórz link do onboardingu
-    const origin = req.headers.get("origin") || "https://gabinetshare.pl";
+    const origin = req.headers.get("origin") || Deno.env.get("APP_URL") || "https://gabinet-psychologa.com.pl";
     const accountLink = await stripe.accountLinks.create({
       account: accountId,
       refresh_url: `${origin}/affiliate?refresh=true`,

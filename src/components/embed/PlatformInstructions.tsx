@@ -54,7 +54,7 @@ const PlatformInstructions: React.FC<PlatformInstructionsProps> = ({ type }) => 
                 <div>
                   <h5 className="font-medium">Metoda 2: Shortcode (zalecane)</h5>
                   <ol className="list-decimal list-inside space-y-1 text-sm ml-2">
-                    <li>Zainstaluj wtyczkę Terapisto</li>
+                    <li>Wstaw shortcode obsługiwany przez własną integrację WordPress</li>
                     <li>Wklej shortcode w treści strony</li>
                     <li>Opublikuj stronę</li>
                   </ol>

@@ -63,7 +63,7 @@ serve(async (req) => {
       logStep("No existing customer, will create new");
     }
 
-    const origin = req.headers.get("origin") || "https://gabinetshare.lovable.app";
+    const origin = req.headers.get("origin") || Deno.env.get("APP_URL") || "https://gabinet-psychologa.com.pl";
     
     const sessionConfig: Stripe.Checkout.SessionCreateParams = {
       customer: customerId,

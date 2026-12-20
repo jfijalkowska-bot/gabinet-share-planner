@@ -48,7 +48,7 @@ const EmbedCodeGenerator: React.FC<EmbedCodeGeneratorProps> = ({
       .map(([key, value]) => `${key}="${value}"`)
       .join(' ');
     
-    return `[terapisto_${type} therapist_id="${therapistId}" ${params}]`;
+    return `[gabinet_${type} therapist_id="${therapistId}" ${params}]`;
   };
 
   const copyToClipboard = (code: string) => {
@@ -126,7 +126,7 @@ const EmbedCodeGenerator: React.FC<EmbedCodeGeneratorProps> = ({
           </pre>
         </div>
         <p className="text-sm text-gray-600 mt-2">
-          * Wymaga instalacji wtyczki Terapisto dla WordPress
+          * Wymaga własnej integracji WordPress lub innego osadzenia iframe
         </p>
       </div>
     </div>
