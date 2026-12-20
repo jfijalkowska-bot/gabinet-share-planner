@@ -350,6 +350,51 @@ export type Database = {
           },
         ]
       }
+      public_booking_requests: {
+        Row: {
+          booking_type: string
+          client_email: string
+          client_name: string
+          client_phone: string | null
+          created_at: string
+          end_time: string
+          id: string
+          office_id: string | null
+          provider_id: string
+          service_id: string | null
+          start_time: string
+          status: string
+        }
+        Insert: {
+          booking_type: string
+          client_email: string
+          client_name: string
+          client_phone?: string | null
+          created_at?: string
+          end_time: string
+          id?: string
+          office_id?: string | null
+          provider_id: string
+          service_id?: string | null
+          start_time: string
+          status: string
+        }
+        Update: {
+          booking_type?: string
+          client_email?: string
+          client_name?: string
+          client_phone?: string | null
+          created_at?: string
+          end_time?: string
+          id?: string
+          office_id?: string | null
+          provider_id?: string
+          service_id?: string | null
+          start_time?: string
+          status?: string
+        }
+        Relationships: []
+      }
       client_profiles: {
         Row: {
           created_at: string
@@ -1760,6 +1805,20 @@ export type Database = {
       }
     }
     Functions: {
+      create_public_booking_request: {
+        Args: {
+          p_booking_type: string
+          p_client_email: string
+          p_client_name: string
+          p_client_phone?: string | null
+          p_end_time: string
+          p_office_id?: string | null
+          p_provider_id: string
+          p_service_id?: string | null
+          p_start_time: string
+        }
+        Returns: string
+      }
       get_affiliate_earnings: {
         Args: { affiliate_id: string }
         Returns: {
@@ -1767,6 +1826,66 @@ export type Database = {
           pending_earnings: number
           total_earnings: number
         }[]
+      }
+      get_public_booking_slots: {
+        Args: {
+          p_booking_type: string
+          p_days?: number
+          p_duration_minutes?: number
+          p_from?: string
+          p_office_id?: string | null
+          p_provider_id: string
+          p_service_id?: string | null
+        }
+        Returns: {
+          end_time: string
+          start_time: string
+        }[]
+      }
+      get_public_business_profile: {
+        Args: { p_provider_id: string }
+        Returns: {
+          offices: {
+            address: string
+            capacity: number | null
+            city: string
+            cleaning_included: boolean | null
+            description: string | null
+            equipment: string[] | null
+            id: string
+            images: string[] | null
+            name: string
+            price_per_hour: number | null
+          }[]
+          therapist: {
+            avatar_url: string | null
+            bio: string | null
+            experience_years: number | null
+            first_name: string
+            last_name: string
+            price_per_hour: number | null
+            specialization: string | null
+            user_id: string
+          } | null
+        }
+      }
+      get_public_office_profile: {
+        Args: { p_office_id: string }
+        Returns: {
+          office: {
+            address: string
+            capacity: number | null
+            city: string
+            cleaning_included: boolean | null
+            description: string | null
+            equipment: string[] | null
+            id: string
+            images: string[] | null
+            name: string
+            price_per_hour: number | null
+          }
+          provider_id: string
+        } | null
       }
       has_role: {
         Args: {

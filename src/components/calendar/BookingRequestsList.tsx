@@ -22,9 +22,49 @@ interface Booking {
   conversation_id: string | null;
 }
 
+interface PublicBookingRequest {
+  id: string;
+  booking_type: "appointment" | "office_rental";
+  start_time: string;
+  end_time: string;
+  client_name: string;
+  client_email: string;
+  client_phone: string | null;
+  status: string;
+}
+
 export default function BookingRequestsList() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const { data: publicRequests, isLoading: publicRequestsLoading } = useQuery({
+    queryKey: ["public-booking-requests"],
+    queryFn: async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error("Not authenticated");
+      const { data, error } = await supabase
+        .from("public_booking_requests")
+        .select("*")
+        .eq("provider_id", user.id)
+        .order("start_time", { ascending: true });
+      if (error) throw error;
+      return data as PublicBookingRequest[];
+    },
+  });
+
+  const updatePublicRequestStatus = useMutation({
+    mutationFn: async ({ id, status }: { id: string; status: "confirmed" | "rejected" | "cancelled" }) => {
+      const { error } = await supabase
+        .from("public_booking_requests")
+        .update({ status })
+        .eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["public-booking-requests"] });
+      toast.success("Status rezerwacji zaktualizowany");
+    },
+    onError: () => toast.error("Nie udało się zaktualizować rezerwacji"),
+  });
 
   const { data: bookings, isLoading } = useQuery({
     queryKey: ['booking-requests'],
@@ -79,6 +119,68 @@ export default function BookingRequestsList() {
 
   return (
     <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Publiczne zapisy i wynajmy</CardTitle>
+          <CardDescription>
+            Rezerwacje utworzone przez formularz na Twojej wizytówce.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          {publicRequestsLoading ? (
+            <p className="text-muted-foreground">Ładowanie…</p>
+          ) : !publicRequests?.length ? (
+            <p className="text-muted-foreground text-center py-8">Brak publicznych rezerwacji</p>
+          ) : (
+            <div className="space-y-3">
+              {publicRequests.map((request) => (
+                <div key={request.id} className="border rounded-lg p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h4 className="font-medium">{request.client_name}</h4>
+                      <p className="text-sm text-muted-foreground">
+                        {request.client_email}
+                        {request.client_phone ? ` · ${request.client_phone}` : ""}
+                      </p>
+                    </div>
+                    <Badge variant={request.status === "confirmed" ? "secondary" : "outline"}>
+                      {request.booking_type === "appointment" ? "Wizyta" : "Wynajem"} ·
+                      {" "}{request.status === "confirmed" ? "Potwierdzona" :
+                        request.status === "pending" ? "Oczekuje" :
+                        request.status === "rejected" ? "Odrzucona" : "Anulowana"}
+                    </Badge>
+                  </div>
+                  <p className="text-sm">
+                    {format(new Date(request.start_time), "d MMMM yyyy, HH:mm", { locale: pl })}
+                    {" - "}
+                    {format(new Date(request.end_time), "HH:mm", { locale: pl })}
+                  </p>
+                  {request.status === "pending" && (
+                    <div className="flex gap-2">
+                      <Button
+                        size="sm"
+                        onClick={() => updatePublicRequestStatus.mutate({ id: request.id, status: "confirmed" })}
+                        disabled={updatePublicRequestStatus.isPending}
+                      >
+                        Potwierdź
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => updatePublicRequestStatus.mutate({ id: request.id, status: "rejected" })}
+                        disabled={updatePublicRequestStatus.isPending}
+                      >
+                        Odrzuć
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
       <Card>
         <CardHeader>
           <CardTitle>Oczekujące rezerwacje</CardTitle>

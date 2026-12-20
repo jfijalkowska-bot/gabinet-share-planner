@@ -14,6 +14,8 @@ import HreflangTags from "@/components/common/HreflangTags";
 import "./i18n/config";
 
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import PublicBusinessPage from "./pages/PublicBusinessPage";
+import PublicOfficeRentalPage from "./pages/PublicOfficeRentalPage";
 
 const SupervisionsPage = lazy(() => import("./pages/SupervisionsPage"));
 const SearchPage = lazy(() => import("./pages/SearchPage"));
@@ -51,6 +53,8 @@ const AnalyticsWrapper = ({ children }: { children: React.ReactNode }) => {
 const AppRoutes = () => (
   <Route element={<LanguageLayout />}>
     <Route index element={<Index />} />
+    <Route path="therapist/:providerId" element={<PublicBusinessPage />} />
+    <Route path="rent/:officeId" element={<PublicOfficeRentalPage />} />
     <Route path="supervisions" element={<SupervisionsPage />} />
     <Route path="search" element={<SearchPage />} />
     <Route path="calendar" element={<CalendarPage />} />
