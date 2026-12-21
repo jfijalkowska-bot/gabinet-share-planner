@@ -35,10 +35,6 @@ CREATE POLICY "Providers can update status of own booking requests"
 
 ALTER TABLE public.availability_slots ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Anyone can view active availability"
-  ON public.availability_slots FOR SELECT TO anon, authenticated
-  USING (is_active = true);
-
 CREATE OR REPLACE FUNCTION public.prevent_public_booking_request_edits()
 RETURNS TRIGGER
 LANGUAGE plpgsql
