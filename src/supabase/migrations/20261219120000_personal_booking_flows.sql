@@ -13,9 +13,9 @@ CREATE TABLE public.public_booking_requests (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   CONSTRAINT public_booking_requests_valid_interval CHECK (end_time > start_time),
   CONSTRAINT public_booking_requests_provider_type CHECK (
-    (booking_type = 'appointment' AND office_id IS NULL AND service_id IS NOT NULL AND status = 'confirmed')
+    (booking_type = 'appointment' AND office_id IS NULL AND service_id IS NOT NULL)
     OR
-    (booking_type = 'office_rental' AND office_id IS NOT NULL AND service_id IS NULL AND status = 'pending')
+    (booking_type = 'office_rental' AND office_id IS NOT NULL AND service_id IS NULL)
   )
 );
 
@@ -205,7 +205,11 @@ BEGIN
     SELECT
       (starts.slot_start AT TIME ZONE 'Europe/Warsaw') AS slot_start,
       ((starts.slot_start + make_interval(mins => slot_duration)) AT TIME ZONE 'Europe/Warsaw') AS slot_end
-    FROM generate_series(p_from, p_from + (p_days - 1), interval '1 day') AS dates(day)
+    FROM generate_series(
+      p_from::timestamp,
+      (p_from + (p_days - 1))::timestamp,
+      interval '1 day'
+    ) AS dates(day)
     JOIN public.availability_slots slots
       ON slots.provider_id = p_provider_id
       AND slots.provider_type = CASE p_booking_type

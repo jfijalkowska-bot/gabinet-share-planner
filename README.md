@@ -31,13 +31,12 @@ W `.env` ustaw:
 
 NIGDY nie umieszczaj w frontendowym `.env` service-role key ani sekretów Stripe.
 
-Do utworzenia tabel i funkcji rezerwacji zastosuj migrację:
+Przed wdrożeniem migracji sprawdź istniejące polityki RLS w Supabase Dashboard.
+Migrację `src/supabase/migrations/20261219120000_personal_booking_flows.sql`
+uruchamiaj w Supabase Dashboard → SQL Editor dopiero po dopasowaniu jej do
+polityk i schematu aktywnego projektu.
 
-```bash
-src/supabase/migrations/20261219120000_personal_booking_flows.sql
-```
-
-Pobranie rzeczywistego stanu pustej bazy wymaga zalogowanego Supabase CLI:
+Alternatywnie, lokalny deweloper może pobrać schemat z Supabase CLI:
 
 ```bash
 npx supabase login
