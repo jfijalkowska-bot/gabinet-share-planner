@@ -27,6 +27,7 @@ W `.env` ustaw:
 
 - `VITE_SUPABASE_URL` — URL projektu Supabase,
 - `VITE_SUPABASE_PUBLISHABLE_KEY` — publiczny klucz publishable,
+- `VITE_PROFILE_PROVIDER_ID` — `user_id` z Twojego wiersza w `therapist_profiles`; przypina Twoją wizytówkę na stronie głównej.
 
 NIGDY nie umieszczaj w frontendowym `.env` service-role key ani sekretów Stripe.
 
