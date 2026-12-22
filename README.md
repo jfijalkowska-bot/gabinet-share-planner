@@ -27,7 +27,6 @@ W `.env` ustaw:
 
 - `VITE_SUPABASE_URL` — URL projektu Supabase,
 - `VITE_SUPABASE_PUBLISHABLE_KEY` — publiczny klucz publishable,
-- `VITE_PROFILE_PROVIDER_ID` — identyfikator użytkownika Supabase właściciela strony.
 
 NIGDY nie umieszczaj w frontendowym `.env` service-role key ani sekretów Stripe.
 

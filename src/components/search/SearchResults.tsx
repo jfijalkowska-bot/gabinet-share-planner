@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Star, Users, Building, Clock, User, Calendar, MessageCircle } from "lucide-react";
 import { type ContactType } from "@/components/common/PortalContactDialog";
+import LocalizedLink from "@/components/common/LocalizedLink";
 
 interface SearchResultsProps {
   results: any[];
@@ -201,15 +202,24 @@ const SearchResults = ({ results, isLoading, type, onContact }: SearchResultsPro
                 {item.compensationType === 'compensated' && 'Dofinansowany'}
               </div>
             )}
-            <Button 
-              size="sm" 
-              className="bg-therapy-600 hover:bg-therapy-700"
-              onClick={() => handleContactClick(item)}
-            >
-              <MessageCircle className="h-4 w-4 mr-1" />
-              {type === "office" ? "Kontakt" : 
-               type === "specialist" ? "Napisz" : "Aplikuj"}
-            </Button>
+            <div className="flex items-center gap-2">
+              {type === "specialist" && (item.user_id || item.id) && (
+                <Button asChild size="sm" variant="outline">
+                  <LocalizedLink to={`/therapist/${item.user_id || item.id}`}>
+                    Wizytówka
+                  </LocalizedLink>
+                </Button>
+              )}
+              <Button
+                size="sm"
+                className="bg-therapy-600 hover:bg-therapy-700"
+                onClick={() => handleContactClick(item)}
+              >
+                <MessageCircle className="h-4 w-4 mr-1" />
+                {type === "office" ? "Kontakt" :
+                 type === "specialist" ? "Napisz" : "Aplikuj"}
+              </Button>
+            </div>
           </CardFooter>
         </Card>
       ))}
