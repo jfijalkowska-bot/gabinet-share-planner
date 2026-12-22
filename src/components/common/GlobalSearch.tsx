@@ -41,7 +41,7 @@ const GlobalSearch = () => {
 
       // Search therapists
       const { data: therapists } = await supabase
-        .from('therapist_profiles')
+        .from('therapist_profiles_public')
         .select('id, first_name, last_name, specialization')
         .or(`first_name.ilike.%${searchQuery}%,last_name.ilike.%${searchQuery}%,specialization.ilike.%${searchQuery}%`)
         .limit(5);
